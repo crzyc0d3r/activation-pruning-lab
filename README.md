@@ -1,4 +1,4 @@
-# activation-pruning-lab
+# Pruning neurons by activation
 
 Compress a trained neural network by deleting the neurons that barely fire.
 
@@ -38,18 +38,7 @@ exactly this).
 
 ## Pipeline
 
-```mermaid
-flowchart LR
-    A[Train MLP<br/>64-128-64-10] --> B[Forward pass<br/>on validation set]
-    B --> C[Per-neuron<br/>activation mean + std]
-    C --> D{mean &lt; t_m AND<br/>std &lt; t_s ?}
-    D -->|yes| E[Delete neuron:<br/>slice W columns + rows]
-    D -->|no| F[Keep neuron]
-    E --> G[Smaller MLP]
-    F --> G
-    G --> H[Evaluate on test set<br/>accuracy vs params table]
-    H -->|next threshold pair| C
-```
+![Pruning neurons by activation · Architecture and data flow](docs/architecture.svg)
 
 ## Run it
 
