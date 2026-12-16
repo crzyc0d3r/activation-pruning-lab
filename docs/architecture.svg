@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="778" height="896" viewBox="0 0 778 896" role="img" aria-labelledby="title description">
+  <title id="title">Pruning neurons by activation · Architecture and data flow</title>
+  <desc id="description">Train MLP 64-128-64-10 → Forward pass on validation set. Forward pass on validation set → Per-neuron activation mean + std. Per-neuron activation mean + std → mean &lt; t_m AND std &lt; t_s ?. mean &lt; t_m AND std &lt; t_s ? → Delete neuron: slice W columns + rows (yes). mean &lt; t_m AND std &lt; t_s ? → Keep neuron (no). Delete neuron: slice W columns + rows → Smaller MLP. Keep neuron → Smaller MLP. Smaller MLP → Evaluate on test set accuracy vs params table. Evaluate on test set accuracy vs params table → Per-neuron activation mean + std (next threshold pair).</desc>
+  <style>
+    svg{--bg:#f8fafc;--outline:#c8d7e6;--surface:#fff;--ink:#102947;--soft:#38516c;--border:#a4b9cf;--inverted:#fff;--slate:#526e8a;--cluster:#eef3f9;--tile:#fff}
+    .blue{color:#255cbd}.green{color:#007569}.violet{color:#6747b3}.amber{color:#aa4d11}.red{color:#af3947}.ink{color:var(--ink)}.gray{color:var(--slate)}
+    .page{fill:var(--bg);stroke:var(--outline);stroke-width:1.8}.panel{fill:var(--cluster);stroke:var(--border);stroke-width:1.5;stroke-dasharray:6 5}
+    .node{fill:var(--surface);stroke:currentColor;stroke-opacity:.62;stroke-width:1.8}
+    text{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-size:18px;font-weight:600;fill:var(--ink)}
+    .sub{font-size:17px;font-weight:400;fill:var(--soft)}.head{font-size:17px;fill:var(--soft)}.badge{font-size:16px;fill:currentColor}
+    .edge,.glyph{stroke:currentColor;stroke-width:2.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .dash{stroke-dasharray:7 6}.edge-bg{stroke:var(--bg);stroke-width:6;fill:none}.arrow{fill:currentColor;stroke:currentColor;stroke-width:1;stroke-linejoin:round}
+    .well{fill:currentColor;fill-opacity:.10}.pill{fill:var(--tile);stroke:currentColor;stroke-opacity:.36;stroke-width:1.2}
+    .ink .node{fill:var(--ink);stroke:var(--ink)}.ink text{fill:var(--inverted)}.ink use{color:var(--inverted)}.ink .well{fill:var(--inverted);fill-opacity:.15}
+    @media(prefers-color-scheme:dark){
+      svg{--bg:#0e1928;--outline:#344862;--surface:#1a2b41;--ink:#e2efff;--soft:#c4d4e9;--border:#526b88;--inverted:#10213a;--slate:#a3bad2;--cluster:#132235;--tile:#14243a}
+      .blue{color:#94baff}.green{color:#64dfc6}.violet{color:#c4adff}.amber{color:#ffbc7f}.red{color:#ff9eac}
+    }
+  </style>
+  <defs>
+    <g id="i-chip" class="glyph"><rect x="9" y="9" width="30" height="30" rx="5"/><path d="M17 17h14v14H17ZM17 3v6m14-6v6m-14 30v6m14-6v6M3 17h6m-6 14h6m30-14h6m-6 14h6"/></g>
+    <g id="i-grid" class="glyph"><rect x="5" y="5" width="38" height="38" rx="5"/><path d="M5 17h38M5 30h38M18 5v38m13-38v38"/></g>
+    <g id="i-scale" class="glyph"><path d="M24 5v36m-10 1h20M6 12h36M10 12 2 29q8 10 16 0Zm28 0-8 17q8 10 16 0ZM2 29h16m12 0h16"/></g>
+    <g id="i-shield" class="glyph"><path d="M24 3 6 10v10q0 15 18 25 18-10 18-25V10zM15 23l6 6 12-13"/></g>
+    <g id="i-split" class="glyph"><path d="M5 24h9q9 0 11-8t11-7h7l-6-6m6 6-6 6M14 24q9 0 11 8t11 7h7l-6-6m6 6-6 6"/></g>
+    <g id="i-stack" class="glyph"><path d="M3 14 24 4l21 10-21 10ZM3 24l21 10 21-10M3 34l21 10 21-10"/></g>
+    <g id="i-tune" class="glyph"><path d="M5 10h21m10 0h7M5 24h7m10 0h21M5 38h19m10 0h9"/><circle cx="31" cy="10" r="5"/><circle cx="17" cy="24" r="5"/><circle cx="29" cy="38" r="5"/></g>
+  </defs>
+  <rect x="1" y="1" width="776" height="894" rx="22" class="page"/>
+  <g transform="translate(26 26)">
+    <g class="gray"><path d="M470.5,76.3 C470.5,86.53 470.5,97.81 470.5,108.69" class="edge-bg"/><path d="M470.5,76.3 C470.5,86.53 470.5,97.81 470.5,108.69" class="edge"/><polygon class="arrow" points="474.11,108.4 470.5,118.7 466.9,108.4"/></g>
+    <g class="gray"><path d="M470.5,199.3 C470.5,209.54 470.5,220.82 470.5,231.69" class="edge-bg"/><path d="M470.5,199.3 C470.5,209.54 470.5,220.82 470.5,231.69" class="edge"/><polygon class="arrow" points="474.11,231.4 470.5,241.7 466.9,231.4"/></g>
+    <g class="gray"><path d="M446.77,322.3 C439.82,333.23 432.11,345.35 424.76,356.89" class="edge-bg"/><path d="M446.77,322.3 C439.82,333.23 432.11,345.35 424.76,356.89" class="edge"/><polygon class="arrow" points="427.97,358.56 419.4,365.32 421.89,354.69"/></g>
+    <g class="green"><path d="M333.54,445.46 C297.13,468.2 250.42,497.37 212.08,521.32" class="edge-bg"/><path d="M333.54,445.46 C297.13,468.2 250.42,497.37 212.08,521.32" class="edge"/><polygon class="arrow" points="214.45,524.09 203.8,526.48 210.63,517.97"/></g>
+    <g class="red"><path d="M395.4,445.46 C396.51,467.38 397.92,495.26 399.1,518.68" class="edge-bg"/><path d="M395.4,445.46 C396.51,467.38 397.92,495.26 399.1,518.68" class="edge"/><polygon class="arrow" points="402.69,518.2 399.61,528.67 395.49,518.57"/></g>
+    <g class="gray"><path d="M223.8,605.36 C252.65,618.29 285.06,632.82 314.22,645.89" class="edge-bg"/><path d="M223.8,605.36 C252.65,618.29 285.06,632.82 314.22,645.89" class="edge"/><polygon class="arrow" points="315.41,642.48 323.34,649.98 312.47,649.06"/></g>
+    <g class="gray"><path d="M401.5,601.23 C401.5,612.6 401.5,625.53 401.5,637.79" class="edge-bg"/><path d="M401.5,601.23 C401.5,612.6 401.5,625.53 401.5,637.79" class="edge"/><polygon class="arrow" points="405.11,637.49 401.5,647.79 397.9,637.49"/></g>
+    <g class="gray"><path d="M422.22,720.23 C428.92,730.96 436.49,743.1 443.75,754.74" class="edge-bg"/><path d="M422.22,720.23 C428.92,730.96 436.49,743.1 443.75,754.74" class="edge"/><polygon class="arrow" points="446.68,752.62 449.07,763.26 440.56,756.43"/></g>
+    <g class="gray"><path d="M513.23,766.55 C531.14,745.2 548.5,716.82 548.5,687.02 548.5,406.02 548.5,406.02 548.5,406.02 548.5,379.34 534.94,353.87 519.13,333.24" class="edge-bg"/><path d="M513.23,766.55 C531.14,745.2 548.5,716.82 548.5,687.02 548.5,406.02 548.5,406.02 548.5,406.02 548.5,379.34 534.94,353.87 519.13,333.24" class="edge"/><polygon class="arrow" points="516.41,335.61 512.68,325.35 521.99,331.04"/></g>
+    <g class="ink"><rect class="node" x="375" y="0.01" width="191" height="76" rx="14"/><circle class="well" cx="406" cy="38.01" r="20"/><use xlink:href="#i-tune" transform="translate(392.8,24.81) scale(.55)"/><text x="491.5" y="32.51" class="main">Train MLP</text><text x="491.5" y="55.51" class="sub">64-128-64-10</text></g>
+    <g class="violet"><rect class="node" x="360.5" y="123.01" width="220" height="76" rx="14"/><circle class="well" cx="391.5" cy="161.01" r="20"/><use xlink:href="#i-shield" transform="translate(378.3,147.81) scale(.55)"/><text x="491.5" y="155.51" class="main">Forward pass</text><text x="491.5" y="178.51" class="sub">on validation set</text></g>
+    <g class="blue"><rect class="node" x="338" y="246.01" width="265" height="76" rx="14"/><circle class="well" cx="369" cy="284.01" r="20"/><use xlink:href="#i-stack" transform="translate(355.8,270.81) scale(.55)"/><text x="491.5" y="278.51" class="main">Per-neuron</text><text x="491.5" y="301.51" class="sub">activation mean + std</text></g>
+    <g class="amber"><rect class="node" x="280" y="369.02" width="227" height="76" rx="14"/><circle class="well" cx="311" cy="407.02" r="20"/><use xlink:href="#i-split" transform="translate(297.8,393.82) scale(.55)"/><text x="414.5" y="401.52" class="main">mean &lt; t_m AND</text><text x="414.5" y="424.52" class="sub">std &lt; t_s ?</text></g>
+    <g class="green"><rect class="node" x="0" y="529.02" width="281" height="76" rx="14"/><circle class="well" cx="31" cy="567.02" r="20"/><use xlink:href="#i-grid" transform="translate(17.8,553.82) scale(.55)"/><text x="161.5" y="561.52" class="main">Delete neuron:</text><text x="161.5" y="584.52" class="sub">slice W columns + rows</text></g>
+    <g class="blue"><rect class="node" x="308" y="533.02" width="187" height="68" rx="14"/><circle class="well" cx="339" cy="567.02" r="20"/><use xlink:href="#i-stack" transform="translate(325.8,553.82) scale(.55)"/><text x="422.5" y="573.02" class="main">Keep neuron</text></g>
+    <g class="violet"><rect class="node" x="309.5" y="652.02" width="184" height="68" rx="14"/><circle class="well" cx="340.5" cy="686.02" r="20"/><use xlink:href="#i-chip" transform="translate(327.3,672.82) scale(.55)"/><text x="422.5" y="692.02" class="main">Smaller MLP</text></g>
+    <g class="violet"><rect class="node" x="328.5" y="767.02" width="292" height="76" rx="14"/><circle class="well" cx="359.5" cy="805.02" r="20"/><use xlink:href="#i-scale" transform="translate(346.3,791.82) scale(.55)"/><text x="495.5" y="799.52" class="main">Evaluate on test set</text><text x="495.5" y="822.52" class="sub">accuracy vs params table</text></g>
+    <g class="green"><rect class="pill" x="301.1" y="472.02" width="48" height="30" rx="10"/><text x="325.1" y="492.62" class="badge">yes</text></g>
+    <g class="red"><rect class="pill" x="402.45" y="472.02" width="43" height="30" rx="10"/><text x="423.95" y="492.62" class="badge">no</text></g>
+    <g class="gray"><rect class="pill" x="552.5" y="552.02" width="169" height="30" rx="10"/><text x="637" y="572.62" class="badge">next threshold pair</text></g>
+  </g>
+</svg>
